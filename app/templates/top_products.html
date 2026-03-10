@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Top Revenue Products</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+background:#f4e6ff;
+font-family:Arial;
+text-align:center;
+}
+
+h1{
+color:#5a2d82;
+margin-top:40px;
+}
+
+canvas{
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+background:#8a4fff;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#6a2fd1;
+}
+
+.kpi-container{
+display:flex;
+justify-content:center;
+gap:25px;
+margin:30px 0;
+flex-wrap:wrap;
+}
+
+.kpi-card{
+background:white;
+padding:20px;
+border-radius:12px;
+width:180px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.kpi-card h3{
+margin:0;
+font-size:16px;
+color:#5a2d82;
+}
+
+.kpi-card p{
+margin-top:8px;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1>Top Revenue Products</h1>
+
+<div class="kpi-container">
+
+<div class="kpi-container">
+
+<div class="kpi-card">
+<h3>Total Revenue</h3>
+<p>${{ total_revenue }}</p>
+</div>
+
+<div class="kpi-card">
+<h3>Total Orders</h3>
+<p>{{ total_orders }}</p>
+</div>
+
+<div class="kpi-card">
+<h3>Unique Customers</h3>
+<p>{{ customers }}</p>
+</div>
+
+<div class="kpi-card">
+<h3>Avg Order Value</h3>
+<p>${{ avg_order }}</p>
+</div>
+
+</div>
+
+<canvas id="productChart" width="900" height="400"></canvas>
+
+<br>
+
+<a href="/dashboards">
+<button>Back to Dashboards</button>
+</a>
+
+
+<script>
+
+var ctx = document.getElementById("productChart").getContext("2d");
+
+new Chart(ctx,{
+type:"bar",
+data:{
+labels: {{ labels | tojson }},
+datasets:[{
+label:"Revenue",
+data: {{ values | tojson }},
+backgroundColor:[
+"#ff6b6b",
+"#6bcBef",
+"#ffd93d",
+"#9d4edd",
+"#00c896",
+"#f06595",
+"#ffa94d",
+"#74c0fc",
+"#b197fc",
+"#6374e6",
+"#63cee6"
+]
+}]
+},
+options:{
+responsive:true
+}
+});
+
+</script>
+
+</body>
+
+</html>

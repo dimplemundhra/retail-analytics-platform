@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+body{
+background:#E6D6FF;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+text-align:center;
+}
+
+h1 span{
+opacity:0;
+display:inline-block;
+font-size:48px;
+color:#5a2d82;
+animation:appear 0.5s forwards;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Button style */
+
+button{
+margin-top:40px;
+padding:12px 28px;
+background:#8a4fff;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+
+/* animation */
+opacity:0;
+transform:translateY(20px);
+animation:buttonAppear 0.8s forwards;
+animation-delay:3.2s;
+}
+
+@keyframes buttonAppear{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+button:hover{
+background:#6a2fd1;
+transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1 id="title"></h1>
+
+<a href="/dashboards">
+<button>Continue</button>
+</a>
+
+<script>
+
+const text = "WELCOME TO MY RETAIL MARKETING DASHBOARD";
+const title = document.getElementById("title");
+
+text.split("").forEach((letter,index)=>{
+
+const span = document.createElement("span");
+
+span.textContent = letter === " " ? "\u00A0" : letter;
+
+span.style.animationDelay = index * 0.08 + "s";
+
+title.appendChild(span);
+
+});
+
+</script>
+
+</body>
+
+</html>

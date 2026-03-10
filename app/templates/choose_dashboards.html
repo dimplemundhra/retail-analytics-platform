@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+body{
+background:#E6D6FF;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+text-align:center;
+}
+
+/* Animated Title */
+
+h2 span{
+opacity:0;
+display:inline-block;
+font-size:36px;
+color:#5a2d82;
+animation:appear 0.5s forwards;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Button container */
+
+.button-container{
+margin-top:40px;
+display:flex;
+gap:30px;
+}
+
+/* Dashboard Cards */
+
+.card{
+background:white;
+border:none;
+padding:20px 30px;
+font-size:18px;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+transition:0.3s;
+color:#5a2d82;
+font-weight:bold;
+
+/* animation */
+opacity:0;
+transform:translateY(40px);
+animation:cardAppear 0.6s forwards;
+}
+
+/* card animation */
+
+@keyframes cardAppear{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* hover */
+
+.card:hover{
+transform:translateY(-8px) scale(1.05);
+background:#8a4fff;
+color:white;
+box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* back button */
+
+.back-btn{
+position:bottom;
+top:20px;
+left:20px;
+padding:10px 20px;
+background:#8a4fff;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+
+/* animation */
+opacity:0;
+transform:translateY(20px);
+animation:buttonAppear 0.8s forwards;
+animation-delay:3.2s;
+}
+
+@keyframes buttonAppear{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.back-btn:hover{
+background:#6a2fd1;
+transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h2 id="title"></h2>
+
+<div class="button-container">
+
+<a href="/monthly_revenue">
+<button class="card" style="animation-delay:1.8s;">Monthly Revenue</button>
+</a>
+
+<a href="/top_products">
+<button class="card" style="animation-delay:2.1s;">Top Revenue Products</button>
+</a>
+
+<a href="/clv">
+<button class="card" style="animation-delay:2.4s;">Customer Lifetime Value</button>
+</a>
+
+<a href="/product_distribution">
+<button class="card"  style="animation-delay:2.6s;">Product Sales Distribution</button>
+</a>
+
+<a href="/revenue_by_customers">
+<button class="card"  style="animation-delay:2.8s;">Revenue by Customers</button>
+</a>
+
+<a href="/monthly_orders">
+<button class="card"  style="animation-delay:3.0s;">Monthly Order Count</button>
+</a>
+
+</div>
+<br>
+<br>
+<br>
+<br>
+
+<a href="{{ url_for('welcome') }}">
+<button class="back-btn">⬅ Back</button>
+</a>
+
+<script>
+
+/* Letter Animation */
+
+const text = "Which dashboard do you wish to see?";
+const title = document.getElementById("title");
+
+text.split("").forEach((letter,index)=>{
+
+const span = document.createElement("span");
+
+span.textContent = letter === " " ? "\u00A0" : letter;
+
+span.style.animationDelay = index * 0.05 + "s";
+
+title.appendChild(span);
+
+});
+
+</script>
+
+</body>
+</html>

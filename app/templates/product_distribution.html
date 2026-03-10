@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Sales Distribution</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #f4e6ff;
+            font-family: Arial;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* full viewport height */
+            margin: 0;
+        }
+
+        h1 {
+            color: #5a2d82;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            width: 500px;  /* adjust as needed */
+            height: 450px; /* adjust as needed */
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #8a4fff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6a2fd1;
+        }
+
+        .kpi-container{
+display:flex;
+justify-content:center;
+gap:25px;
+margin:30px 0;
+flex-wrap:wrap;
+}
+
+.kpi-card{
+background:white;
+padding:20px;
+border-radius:12px;
+width:180px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.kpi-card h3{
+margin:0;
+font-size:16px;
+color:#5a2d82;
+}
+
+.kpi-card p{
+margin-top:8px;
+font-size:22px;
+font-weight:bold;
+}
+    </style>
+</head>
+<body>
+
+    <h1>Product Sales Distribution</h1>
+
+    <div class="chart-container">
+        <canvas id="chart" width="400" height="400"></canvas>
+    </div>
+
+    <a href="/dashboards">
+        <button>Back to Dashboards</button>
+    </a>
+
+    <script>
+        var ctx = document.getElementById("chart").getContext("2d");
+
+        new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: {{ labels | tojson }},
+                datasets: [{
+                    data: {{ values | tojson }},
+                    backgroundColor: [
+                        "#ff6b6b",
+                        "#6bcBef",
+                        "#ffd93d",
+                        "#9d4edd",
+                        "#00c896",
+                        "#ffa94d"
+                    ]
+                }]
+            },
+            options: {
+                responsive: false, // important to respect canvas size
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 10,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
