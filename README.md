@@ -128,4 +128,4 @@ http://127.0.0.1:5000
 
 ## Author
 
-Built as part of a **Data Analytics Portfolio Project** demonstrating database analytics, backend development, and data visualization.
+Built as part of a **Data Analytics with Python Web Development Portfolio Project** demonstrating database analytics, backend development, and data visualization.
