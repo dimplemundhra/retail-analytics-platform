@@ -97,7 +97,7 @@ retail-analytics-dashboard/
 ## Installation
 
 Clone the repository
-https://github.com/dimplemundhra/retail-analytics-platform
+https://github.com/dimplemundhra/retail-analytics-platform.git
 
 
 Navigate into the folder
@@ -118,7 +118,7 @@ http://127.0.0.1:5000
 
 ## Future Improvements
 
-- Deploy dashboard to cloud (Render / Railway)
+- Deploy dashboard to cloud
 - Add interactive filters
 - Add user authentication
 - Integrate real retail datasets
